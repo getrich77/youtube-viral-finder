@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 유튜브 바이럴 영상 탐색기</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- 헤더 -->
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-youtube"></i>
+                <span>바이럴 영상 탐색기</span>
+            </div>
+            <p class="subtitle">구독자 대비 조회수가 높은 숨은 보석 영상을 찾아보세요!</p>
+        </header>
+
+        <!-- API 키 설정 -->
+        <div class="api-section">
+            <div class="input-group">
+                <label><i class="fas fa-key"></i> YouTube API 키</label>
+                <div class="api-input-wrapper">
+                    <input type="password" id="apiKey" placeholder="YouTube Data API v3 키를 입력하세요">
+                    <button id="toggleApiKey" class="btn-icon" title="API 키 보기/숨기기">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                    <button id="saveApiKey" class="btn-save" title="API 키 저장">
+                        <i class="fas fa-save"></i>
+                    </button>
+                </div>
+                <small class="api-help">
+                    <a href="https://console.developers.google.com/" target="_blank">
+                        <i class="fas fa-external-link-alt"></i> API 키 발급받기
+                    </a>
+                </small>
+            </div>
+        </div>
+
+        <!-- 검색 섹션 -->
+        <div class="search-section">
+            <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchKeyword" placeholder="검색할 키워드를 입력하세요 (예: 먹방, 브이로그, 게임)">
+                <button id="searchBtn" class="btn-search">
+                    <i class="fas fa-rocket"></i> 검색
+                </button>
+            </div>
+            
+            <!-- 컨트롤 버튼 -->
+            <div class="control-buttons">
+                <button id="stopBtn" class="btn-control btn-stop" disabled>
+                    <i class="fas fa-stop"></i> 정지
+                </button>
+                <button id="resetBtn" class="btn-control btn-reset">
+                    <i class="fas fa-redo"></i> 초기화
+                </button>
+            </div>
+        </div>
+
+        <!-- 저장된 키워드 -->
+        <div class="saved-keywords-section">
+            <h3><i class="fas fa-bookmark"></i> 저장된 키워드</h3>
+            <div id="savedKeywords" class="saved-keywords">
+                <!-- 저장된 키워드가 여기에 표시됩니다 -->
+            </div>
+            <button id="addKeywordBtn" class="btn-add-keyword">
+                <i class="fas fa-plus"></i> 현재 키워드 저장
+            </button>
+        </div>
+
+        <!-- 진행 상태 -->
+        <div id="progressSection" class="progress-section" style="display: none;">
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+            <p id="progressText" class="progress-text">검색 준비 중...</p>
+        </div>
+
+        <!-- 결과 통계 -->
+        <div id="statsSection" class="stats-section" style="display: none;">
+            <div class="stat-card">
+                <i class="fas fa-video"></i>
+                <span id="totalVideos">0</span>
+                <label>검색된 영상</label>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-fire"></i>
+                <span id="viralCount">0</span>
+                <label>바이럴 영상</label>
+            </div>
+            <div class="stat-card">
+                <i class="fas fa-chart-line"></i>
+                <span id="avgRatio">0</span>
+                <label>평균 조회율</label>
+            </div>
+        </div>
+
+        <!-- 결과 리스트 -->
+        <div id="resultsSection" class="results-section" style="display: none;">
+            <h2><i class="fas fa-trophy"></i> 바이럴 영상 순위</h2>
+            <p class="results-desc">구독자 대비 조회수 비율이 높은 순서대로 정렬됩니다</p>
+            <div id="resultsList" class="results-list">
+                <!-- 결과가 여기에 표시됩니다 -->
+            </div>
+        </div>
+
+        <!-- 푸터 -->
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart" style="color: #ff0000;"></i> for Content Creators</p>
+            <p class="footer-note">YouTube Data API v3 사용 | 일일 할당량: 10,000 유닛</p>
+        </footer>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
